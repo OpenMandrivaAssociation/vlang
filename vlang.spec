@@ -8,7 +8,7 @@
 Summary:  The V Programming Language
 Name:     vlang
 Version:  0.4.11
-Release:  2
+Release:  3
 License:  MIT
 Group:    Development/Other
 Url:      https://vlang.io
