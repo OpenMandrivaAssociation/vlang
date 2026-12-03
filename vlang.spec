@@ -73,17 +73,19 @@ $CC $CFLAGS -std=gnu99 -w -o tmp_1 v.c -lm -lpthread $LDFLAGS
 ./tmp_1 -no-parallel -o tmp_2 $VFLAGS cmd/v
 ./tmp_2 -o v $VFLAGS cmd/v
 
+# build-tools fetches markdown unless it is already vendored. The
+# build host has no network.
+export VMODULES="%{_builddir}/%{buildsubdir}/.vmodules"
+mkdir -p .vmodules
+mv -vn markdown-master .vmodules/markdown
+
 ./v build-tools
 
 %check
 export VEXE="%{_builddir}/%{buildsubdir}/%{realname}"
 export VJOBS="%{getncpus}"
 export VTEST_SANDBOXED_PACKAGING="true"
-
-# Until markdown is in the main tree...
 export VMODULES="%{_builddir}/%{buildsubdir}/.vmodules"
-mkdir -p .vmodules
-mv -vn markdown-master .vmodules/markdown
 
 ./v doctor
 ./v test-self
