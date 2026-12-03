@@ -22,6 +22,7 @@ Patch1:   compress-support-system-zstd-library-through-pkgconfig.patch
 Patch2:   json-support-system-cJSON-library-through-pkgconfig.patch
 Patch3:   net-support-system-mbedtls-library-through-pkgconfig.patch
 Patch4:   vlib-prefer-openssl-over-mbedtls.patch
+Patch5:   vlang-0.5.1-zstd-opaque.patch
 
 BuildRequires: atomic-devel
 BuildRequires: git-core
